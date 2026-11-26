@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniResolve | University Complaint Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-card card">
+      <div class="brand">
+        <div class="brand-logo">U</div>
+        <div><h1>UniResolve</h1><p>University Complaint Portal</p></div>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="login-tab" class="tab active">Login</button>
+        <button id="register-tab" class="tab">Register</button>
+      </div>
+
+      <form id="login-form">
+        <h2>Welcome back</h2>
+        <p class="muted">Sign in to your student account.</p>
+        <label for="login-id">University ID</label>
+        <input id="login-id" placeholder="Enter the university ID" required>
+        <label for="login-password">Password</label>
+        <div class="pw-wrap">
+          <input id="login-password" type="password" placeholder="Enter password" required>
+          <button type="button" class="show-btn" data-toggle="login-password">Show</button>
+        </div>
+        <button type="button" id="forgot-btn" class="text-btn forgot-link">Forgot password?</button>
+        <button class="btn full" type="submit">Login</button>
+      </form>
+
+      <form id="register-form" class="hidden">
+        <h2>Create account</h2>
+        <p class="muted">Register as a university student.</p>
+        <label for="register-name">Full name</label>
+        <input id="register-name" placeholder="Your name" required>
+        <label for="register-id">University ID</label>
+        <input id="register-id" placeholder="Enter the university ID" required>
+        <label for="register-password">Password</label>
+        <div class="pw-wrap">
+          <input id="register-password" type="password" minlength="4" placeholder="Create password" required>
+          <button type="button" class="show-btn" data-toggle="register-password">Show</button>
+        </div>
+        <button class="btn full" type="submit">Create account</button>
+      </form>
+
+      <form id="forgot-form" class="hidden">
+        <h2>Reset password</h2>
+        <p class="muted">Enter your university ID to get an OTP.</p>
+        <label for="forgot-id">University ID</label>
+        <input id="forgot-id" placeholder="Enter the university ID" required>
+        <div id="otp-step" class="hidden">
+          <p id="otp-msg" class="otp-msg"></p>
+          <label for="forgot-otp">OTP</label>
+          <input id="forgot-otp" maxlength="6" inputmode="numeric" placeholder="Enter the 6-digit OTP">
+          <label for="forgot-password">New password</label>
+          <div class="pw-wrap">
+            <input id="forgot-password" type="password" placeholder="Enter new password">
+            <button type="button" class="show-btn" data-toggle="forgot-password">Show</button>
+          </div>
+        </div>
+        <button id="forgot-submit" class="btn full" type="submit">Send OTP</button>
+        <button type="button" id="back-login" class="text-btn forgot-link">← Back to login</button>
+      </form>
+    </div>
+  </section>
+
+  <div id="app" class="app hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="brand side-brand">
+        <div class="brand-logo">U</div>
+        <div><h1>UniResolve</h1><p>Complaint Portal</p></div>
+      </div>
+
+      <p class="menu-label">MAIN MENU</p>
+      <nav>
+        <button class="nav-link active" data-page="dashboard">▦ <span>Dashboard</span></button>
+        <button class="nav-link" data-page="submit">＋ <span>Submit Complaint</span></button>
+        <button class="nav-link" data-page="complaints">▤ <span>My Complaints</span></button>
+        <button class="nav-link" data-page="notifications">♧ <span>Notifications</span><span id="note-count" class="count">0</span></button>
+      </nav>
+
+      <div class="side-bottom">
+        <p class="menu-label">ACCOUNT</p>
+        <button id="logout-btn" class="nav-link">↪ <span>Log out</span></button>
+        <p class="small muted">UniResolve · v1.0</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="menu-btn" class="menu-btn" aria-label="Open menu">☰</button>
+        <strong id="page-heading">Dashboard</strong>
+        <div class="user-area">
+          <span class="role-label">STUDENT</span>
+          <span id="user-name" class="user-name">Student</span>
+        </div>
+      </header>
+
+      <div class="content">
+        <section id="page-dashboard" class="page">
+          <div class="intro">
+            <h2>Welcome, <span id="welcome-name">Student</span> 👋</h2>
+            <p class="muted">Here's an overview of your complaints.</p>
+          </div>
+          <div class="stats">
+            <article class="card stat"><p>Total Complaints</p><strong id="total-count">0</strong><small>All submissions</small></article>
+            <article class="card stat"><p>Pending</p><strong id="pending-count" class="amber">0</strong><small>Awaiting action</small></article>
+            <article class="card stat"><p>Completed</p><strong id="completed-count" class="green">0</strong><small>Resolved issues</small></article>
+          </div>
+          <div class="sec-head">
+            <div><h3>Recent Complaints</h3><p class="muted">Your latest submissions</p></div>
+            <button class="btn" data-page="submit">＋ New Complaint</button>
+          </div>
+          <div class="card panel">
+            <div id="recent-list"></div>
+            <p id="no-recent" class="empty hidden">No complaints yet. Submit your first complaint.</p>
+            <div class="panel-foot"><button class="text-btn" data-page="complaints">View all complaints →</button></div>
+          </div>
+          <div class="card help-box"><strong>ⓘ Need help?</strong><p>Submit your issue and track its progress from this dashboard.</p></div>
+        </section>
+
+        <section id="page-submit" class="page hidden">
+          <div class="intro"><h2>Submit a Complaint</h2><p class="muted">Fill in the details of the issue you are facing.</p></div>
+          <form id="complaint-form" class="card pad">
+            <label for="c-title">Complaint title *</label>
+            <input id="c-title" maxlength="90" required placeholder="Enter complaint title">
+            <div class="grid-2">
+              <div>
+                <label for="c-cat">Category *</label>
+                <select id="c-cat" required>
+                  <option value="">Select category</option>
+                  <option>Hostel</option><option>Mess</option><option>Academics</option>
+                  <option>Infrastructure</option><option>IT Support</option><option>Transport</option>
+                  <option>Administration</option><option>Other</option>
+                </select>
+              </div>
+              <div>
+                <label for="c-loc">Department / Location</label>
+                <input id="c-loc" placeholder="e.g. Hostel Block A">
+              </div>
+            </div>
+            <label for="c-prio">Priority</label>
+            <select id="c-prio"><option>Low</option><option selected>Medium</option><option>High</option></select>
+            <label for="c-desc">Description *</label>
+            <textarea id="c-desc" rows="5" maxlength="1000" required placeholder="Describe your problem..."></textarea>
+            <label for="c-file">Supporting image/document (optional)</label>
+            <input id="c-file" type="file" accept="image/*,.pdf,.doc,.docx">
+            <label class="check"><input id="c-anon" type="checkbox"> Submit anonymously</label>
+            <div class="actions">
+              <button type="reset" class="outline">Clear</button>
+              <button class="btn" type="submit">Submit Complaint</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="page-complaints" class="page hidden">
+          <div class="intro"><h2>My Complaints</h2><p class="muted">Track the complaints you have submitted.</p></div>
+          <div class="card panel">
+            <div class="toolbar">
+              <strong>Complaint history</strong>
+              <select id="status-filter" class="filter">
+                <option>All</option><option>Pending</option><option>In Progress</option><option>Completed</option>
+              </select>
+            </div>
+            <div class="row head"><span>ID</span><span>Complaint</span><span>Status</span><span>Priority</span><span>View</span></div>
+            <div id="complaint-list"></div>
+            <p id="no-complaints" class="empty hidden">No complaints found.</p>
+          </div>
+        </section>
+
+        <section id="page-details" class="page hidden">
+          <button class="text-btn back-btn" data-page="complaints">← Back to complaints</button>
+          <div class="intro"><h2>Complaint Details</h2></div>
+          <div id="complaint-details" class="card pad"></div>
+        </section>
+
+        <section id="page-notifications" class="page hidden">
+          <div class="intro"><h2>Notifications</h2><p class="muted">Updates about your complaints.</p></div>
+          <div id="note-list" class="card panel"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
